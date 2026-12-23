@@ -3,8 +3,14 @@
 Reuse the answer to a question when a new one means the same. The hard part is not finding
 similar questions. It is knowing how often the reused answer is wrong.
 
+A similarity of 0.90 looks strict, yet it answers 4 in 100 requests wrong. Keeping that near
+1 in 100 means a stricter threshold and fewer avoided calls.
+
 <!-- replay:start -->
-_Not measured yet. Run `uv run python -m evaluation.replay` to fill this table._
+| Similarity threshold | Model calls avoided | Wrong answers, of all requests | Wrong answers, of cache hits |
+|---|---|---|---|
+| Common guess, 0.90 | 56.8% | 4.1% | 7.1% |
+| Chosen on training data, 0.94 | 32.7% | 1.0% | 3.2% |
 <!-- replay:end -->
 
 ## How it works
