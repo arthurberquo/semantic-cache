@@ -24,7 +24,11 @@ def best_match(query: np.ndarray, stored: np.ndarray, threshold: float) -> int |
     - with n = 0 there is no match
     - on a tie, return the lowest row
     """
-    raise NotImplementedError("best_match, in src/semantic_cache/matching.py")
+    if not len(stored):
+        return None
+    similarities = stored @ query
+    row = int(np.argmax(similarities))
+    return row if similarities[row] >= threshold else None
 
 
 def pick_threshold(curve: Sequence[Operating], max_wrong_rate: float) -> Operating | None:
@@ -34,4 +38,5 @@ def pick_threshold(curve: Sequence[Operating], max_wrong_rate: float) -> Operati
     careful one. Return None when no point respects the limit: having no cache is better
     than having one that breaks the promise.
     """
-    raise NotImplementedError("pick_threshold, in src/semantic_cache/matching.py")
+    within_limit = [point for point in curve if point.wrong_rate <= max_wrong_rate]
+    return max(within_limit, key=lambda point: (point.hit_rate, point.threshold), default=None)
